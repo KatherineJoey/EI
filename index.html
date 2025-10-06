@@ -4,13 +4,12 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Session Note — PDF Export (name hidden on page)</title>
+    <title>Session Note — PDF Export (hidden child name)</title>
 
     <!-- jsPDF CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        /* Clean, simple form layout */
         :root {
             --card-bg: #ffffff;
             --page-bg: #f3f4f6;
@@ -34,8 +33,8 @@
         }
 
         .container {
-            width: 900px;
-            max-width: 96%;
+            width: 960px;
+            max-width: 98%;
             background: var(--card-bg);
             border-radius: 12px;
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
@@ -111,11 +110,6 @@
             grid-column: 1/-1
         }
 
-        .small-row {
-            display: flex;
-            gap: 10px
-        }
-
         .muted-note {
             font-size: 0.85rem;
             color: var(--muted);
@@ -134,8 +128,37 @@
             color: var(--muted)
         }
 
-        .danger {
-            background: #dc2626
+        /* Intervention checkboxes area */
+        #interventionCheckboxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            max-height: 260px;
+            overflow: auto;
+            border: 1px solid #e6e7ea;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+        }
+
+        #interventionCheckboxes label {
+            font-size: 0.92rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-small {
+            width: 16px;
+            height: 16px;
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 8px;
+            align-items: center
         }
     </style>
 </head>
@@ -143,10 +166,9 @@
 <body>
 
     <div class="container" role="main" aria-labelledby="title">
-        <h1 id="title">Session Note — PDF Export (child name not shown on page)</h1>
+        <h1 id="title">Session Note — PDF Export (child name hidden on page)</h1>
 
         <div class="toolbar">
-            <!-- This button opens a private browser prompt to store name; name is never rendered on the page. -->
             <button id="setNameBtn" type="button">Set Child's Name (private)</button>
             <button id="clearNameBtn" class="ghost" type="button">Clear Stored Name</button>
 
@@ -155,9 +177,7 @@
             <button id="downloadBtn" type="button">Generate PDF & Download</button>
         </div>
 
-        <!-- ===== IMPORTANT: hidden input for child's name.
-         This input is never visible on the page (and not printed). The value is used only for PDF generation.
-         The user sets it via the 'Set Child's Name (private)' button which uses a prompt. -->
+        <!-- Hidden input for child's name -->
         <input id="childNameHidden" type="hidden" name="childName">
 
         <!-- Structured form -->
@@ -199,63 +219,82 @@
                         placeholder="Any safety, behavior, tolerance concerns, regressions, etc."></textarea>
                 </div>
 
-                <div class="full">
-                    <label>Intervention techniques (select all that apply)</label>
-                    <div id="interventionCheckboxes"
-                        style="max-height:250px; overflow-y:auto; border:1px solid #e6e7ea; border-radius:8px; padding:8px; background:#fff;">
-                        <label><input type="checkbox" value="Fine motor play"> Fine motor play</label><br>
-                        <label><input type="checkbox" value="Sensorimotor play"> Sensorimotor play</label><br>
-                        <label><input type="checkbox" value="Core strengthening activities"> Core strengthening
-                            activities</label><br>
-                        <label><input type="checkbox" value="Simulated self-care routines"> Simulated self-care
-                            routines</label><br>
-                        <label><input type="checkbox" value="Turn-taking and social play, reciprocal play"> Turn-taking
-                            and social play, reciprocal play</label><br>
-                        <label><input type="checkbox" value="Community / family routines (discussed)"> Community /
-                            family routines (discussed)</label><br>
-                        <label><input type="checkbox" value="Pretend play / Imitation"> Pretend play /
-                            Imitation</label><br>
-                        <label><input type="checkbox" value="Reading / books"> Reading / books</label><br>
-                        <label><input type="checkbox" value="Songs and nursery rhymes"> Songs and nursery
-                            rhymes</label><br>
-                        <label><input type="checkbox" value="Hygiene-related routines"> Hygiene-related
-                            routines</label><br>
-                        <label><input type="checkbox" value="Eating-related routines"> Eating-related
-                            routines</label><br>
-                        <label><input type="checkbox" value="Crossing the midline activities"> Crossing the midline
-                            activities</label><br>
-                        <label><input type="checkbox" value="Stretching exercises for upper extremities"> Stretching
-                            exercises for upper extremities</label><br>
-                        <label><input type="checkbox"
-                                value="Weight bearing / weight shifting activities to strengthen upper body"> Weight
-                            bearing / weight shifting activities to strengthen upper body</label><br>
-                        <label><input type="checkbox" value="Parent/caregiver coaching and education"> Parent/caregiver
-                            coaching and education</label><br>
-                        <label><input type="checkbox" value="Adaptive sensory strategies"> Adaptive sensory
-                            strategies</label><br>
-                        <label><input type="checkbox" value="Floor time/play-based intervention"> Floor time/play-based
-                            intervention</label><br>
-                        <label><input type="checkbox" value="Environmental modifications/engineering"> Environmental
-                            modifications/engineering</label><br>
-                        <label><input type="checkbox"
-                                value="Behavior strategies (redirection, reinforcement, verbal praises)"> Behavior
-                            strategies (redirection, reinforcement, verbal praises)</label><br>
-                        <label><input type="checkbox" value="Language modeling"> Language modeling</label><br>
-                        <label><input type="checkbox" value="Physical prompting (hands-on assistance, gestures)">
-                            Physical prompting (hands-on assistance, gestures)</label><br>
-                        <label><input type="checkbox" value="Modeling or demonstration of tasks"> Modeling or
-                            demonstration of tasks</label><br>
-                        <label><input type="checkbox" value="Establishing predictable routines and transitions">
-                            Establishing predictable routines and transitions</label><br>
-                        <label><input type="checkbox" value="Providing increased opportunities for skill practice">
-                            Providing increased opportunities for skill practice</label>
+                <!-- Intervention checkboxes + additional notes -->
+                <div class="full" aria-labelledby="interventionLabel">
+                    <label id="interventionLabel">Intervention techniques (select all that apply)</label>
+
+                    <div class="controls-row" style="margin-bottom:8px;">
+                        <button type="button" id="selectAllInterventions" class="ghost">Select all</button>
+                        <button type="button" id="clearAllInterventions" class="ghost">Clear all</button>
+                        <div style="flex:1"></div>
+                        <div class="small-inline">Selected interventions will appear only on the saved PDF.</div>
                     </div>
 
-                    <!-- Keep the free-text textarea for additional notes -->
-                    <textarea id="intervention" placeholder="Additional intervention notes / observations (optional)"
-                        style="margin-top:6px;"></textarea>
-                </div>
+                    <div id="interventionCheckboxes" role="group" aria-label="Intervention techniques">
+                        <label><input class="checkbox-small" type="checkbox" value="Fine motor play"> Fine motor
+                            play</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Sensorimotor play"> Sensorimotor
+                            play</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Core strengthening activities"> Core
+                            strengthening activities</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Simulated self-care routines">
+                            Simulated self-care routines</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Turn-taking and social play, reciprocal play"> Turn-taking & social/reciprocal
+                            play</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Community / family routines (discussed)"> Community / family routines
+                            (discussed)</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Pretend play / Imitation"> Pretend
+                            play / Imitation</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Reading / books"> Reading /
+                            books</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Songs and nursery rhymes"> Songs and
+                            nursery rhymes</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Hygiene-related routines">
+                            Hygiene-related routines</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Eating-related routines">
+                            Eating-related routines</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Crossing the midline activities">
+                            Crossing the midline activities</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Stretching exercises for upper extremities"> Stretching exercises for upper
+                            extremities</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Weight bearing / weight shifting activities to strengthen upper body"> Weight
+                            bearing / weight shifting activities</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Parent/caregiver coaching and education"> Parent/caregiver coaching &
+                            education</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Adaptive sensory strategies">
+                            Adaptive sensory strategies</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Floor time/play-based intervention">
+                            Floor time / play-based intervention</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Environmental modifications/engineering"> Environmental modifications /
+                            engineering</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Behavior strategies (redirection, reinforcement, verbal praises)"> Behavior
+                            strategies (redirection, reinforcement, praise)</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Language modeling"> Language
+                            modeling</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Physical prompting (hands-on assistance, gestures)"> Physical prompting (hands-on
+                            assistance, gestures)</label>
+                        <label><input class="checkbox-small" type="checkbox" value="Modeling or demonstration of tasks">
+                            Modeling / demonstration of tasks</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Establishing predictable routines and transitions"> Establishing predictable
+                            routines & transitions</label>
+                        <label><input class="checkbox-small" type="checkbox"
+                                value="Providing increased opportunities for skill practice"> Providing increased
+                            opportunities for practice</label>
+                    </div>
 
+                    <textarea id="interventionNotes"
+                        placeholder="Additional intervention notes / observations (optional)"
+                        style="margin-top:8px;"></textarea>
+                </div>
 
                 <div class="full">
                     <label for="progress">Today's progress</label>
@@ -276,7 +315,7 @@
 
     <script>
         (function () {
-            const { jsPDF } = window.jspdf; // from jsPDF UMD build
+            const { jsPDF } = window.jspdf;
 
             // Elements
             const setNameBtn = document.getElementById('setNameBtn');
@@ -285,10 +324,11 @@
             const downloadBtn = document.getElementById('downloadBtn');
             const previewBtn = document.getElementById('previewBtn');
 
-            // Save key in sessionStorage (not persisted to your repo; stored in user's browser)
+            const selectAllBtn = document.getElementById('selectAllInterventions');
+            const clearAllBtn = document.getElementById('clearAllInterventions');
+
             const STORAGE_KEY = 'session_note_private_child_name';
 
-            // Initialize hidden name from sessionStorage if present
             function loadHiddenName() {
                 const val = sessionStorage.getItem(STORAGE_KEY);
                 if (val && val.trim().length) {
@@ -300,17 +340,15 @@
             }
             loadHiddenName();
 
-            // Set child's name via a prompt — value never rendered into page HTML text
             setNameBtn.addEventListener('click', () => {
-                // Use a prompt so the value isn't accidentally typed into a visible field that would be stored in page history.
                 const current = sessionStorage.getItem(STORAGE_KEY) || '';
                 const name = prompt("Enter child's full name (this will NOT be shown on the public page; saved locally in your browser):", current);
-                if (name === null) return; // user cancelled
+                if (name === null) return;
                 const trimmed = name.trim();
                 if (trimmed.length === 0) {
-                    alert('Name cleared. Use "Clear Stored Name" to remove permanently.');
                     sessionStorage.removeItem(STORAGE_KEY);
                     hiddenNameInput.value = '';
+                    alert('Name cleared.');
                 } else {
                     sessionStorage.setItem(STORAGE_KEY, trimmed);
                     hiddenNameInput.value = trimmed;
@@ -326,8 +364,18 @@
                 }
             });
 
-            // Helper: collect form data
+            // Intervention select all / clear all
+            selectAllBtn.addEventListener('click', () => {
+                document.querySelectorAll('#interventionCheckboxes input[type="checkbox"]').forEach(cb => cb.checked = true);
+            });
+            clearAllBtn.addEventListener('click', () => {
+                document.querySelectorAll('#interventionCheckboxes input[type="checkbox"]').forEach(cb => cb.checked = false);
+            });
+
+            // Collect form data including selected interventions
             function collectFormData() {
+                const selectedInterventions = Array.from(document.querySelectorAll('#interventionCheckboxes input[type="checkbox"]:checked'))
+                    .map(cb => cb.value);
                 return {
                     childName: hiddenNameInput.value || '',
                     dateOfService: document.getElementById('dateService').value,
@@ -337,19 +385,15 @@
                     present: document.getElementById('present').value,
                     success: document.getElementById('success').value,
                     concerns: document.getElementById('concerns').value,
+                    interventionsSelected: selectedInterventions,
+                    interventionNotes: document.getElementById('interventionNotes').value,
                     progress: document.getElementById('progress').value
                 };
-                const selectedInterventions = Array.from(document.querySelectorAll('#interventionCheckboxes input[type="checkbox"]:checked'))
-                    .map(cb => cb.value);
-                intervention: selectedInterventions.join('; ') +
-                    (document.getElementById('intervention').value ? ' | ' + document.getElementById('intervention').value : '')
-
             }
 
-            // Preview button: logs a safe preview to console (does not show child name on screen).
+            // Preview: logs masked child name and selected interventions
             previewBtn.addEventListener('click', () => {
                 const data = collectFormData();
-                // Note: do not print child's name in-page; we show a masked version in console preview unless user opens devtools.
                 const masked = data.childName ? data.childName.replace(/.(?=.{1,}$)/g, '*') : '(not set)';
                 console.log('--- Form preview (child name hidden on page) ---');
                 console.log('Child name (masked):', masked);
@@ -358,12 +402,21 @@
                 console.log('Present:', data.present);
                 console.log('Success:', data.success);
                 console.log('Concerns:', data.concerns);
-                console.log('Intervention:', data.intervention);
+                console.log('Interventions selected:', data.interventionsSelected);
+                console.log('Intervention notes:', data.interventionNotes);
                 console.log('Progress:', data.progress);
-                alert('Preview printed to console (devtools). Child name is masked in that preview.');
+                alert('Preview printed to console (open devtools).');
             });
 
-            // Generate PDF and trigger download
+            function addPageIfNeeded(doc, currentY, margin) {
+                if (currentY > doc.internal.pageSize.getHeight() - margin - 80) {
+                    doc.addPage();
+                    return margin;
+                }
+                return currentY;
+            }
+
+            // PDF generation
             downloadBtn.addEventListener('click', async () => {
                 const data = collectFormData();
 
@@ -381,13 +434,11 @@
                     }
                 }
 
-                // Create jsPDF document
                 const doc = new jsPDF({
                     unit: 'pt',
                     format: 'letter'
                 });
 
-                // Layout variables
                 const margin = 40;
                 let y = margin;
                 const lineHeight = 16;
@@ -397,23 +448,20 @@
                 // Header
                 doc.setFontSize(12);
                 doc.setFont('helvetica', 'bold');
-                const title = 'Occupational Therapy — Session Note';
-                doc.text(title, margin, y);
+                doc.text('Occupational Therapy — Session Note', margin, y);
                 y += lineHeight + 6;
 
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(10);
 
-                // Child's name - included in PDF (even though hidden on page)
-                const childLabel = "Child's name: ";
-                const childNameToPrint = data.childName || '(not provided)';
+                // Child name printed in PDF only
                 doc.setFont('helvetica', 'bold');
-                doc.text(childLabel, margin, y);
+                doc.text("Child's name: ", margin, y);
                 doc.setFont('helvetica', 'normal');
-                doc.text(childNameToPrint, margin + doc.getTextWidth(childLabel), y);
+                doc.text(data.childName || '(not provided)', margin + doc.getTextWidth("Child's name: "), y);
                 y += lineHeight;
 
-                // Date / Time / Location row
+                // Date/Time/Location row
                 doc.setFont('helvetica', 'bold');
                 doc.text('Date of service: ', margin, y);
                 doc.setFont('helvetica', 'normal');
@@ -434,40 +482,68 @@
                 doc.setFont('helvetica', 'bold');
                 doc.text('Location: ', margin, y);
                 doc.setFont('helvetica', 'normal');
-                const locLines = doc.splitTextToSize(data.location || '(not set)', usableWidth);
+                const locLines = doc.splitTextToSize(data.location || '(not set)', usableWidth - 60);
                 doc.text(locLines, margin + 60, y);
-                y += locLines.length * lineHeight + 6;
+                y += locLines.length * lineHeight + 8;
 
-                // Small separator
+                // Separator
                 doc.setDrawColor(200);
                 doc.setLineWidth(0.5);
                 doc.line(margin, y, pageWidth - margin, y);
                 y += 12;
 
-                // Helper to print a section with label and wrapped text
+                // Helper to print label + wrapped text
                 function printSection(label, text) {
                     doc.setFont('helvetica', 'bold');
                     doc.text(label, margin, y);
                     doc.setFont('helvetica', 'normal');
                     const wrapped = doc.splitTextToSize(text || '(none)', usableWidth - 70);
                     doc.text(wrapped, margin + 70, y);
-                    const used = Math.max(1, wrapped.length);
-                    y += used * lineHeight + 12;
-
-                    // page break handling
-                    if (y > doc.internal.pageSize.getHeight() - margin - 80) {
-                        doc.addPage();
-                        y = margin;
-                    }
+                    y += wrapped.length * lineHeight + 12;
+                    y = addPageIfNeeded(doc, y, margin);
                 }
 
                 printSection('Who present:', data.present);
                 printSection('Success:', data.success);
                 printSection('Concerns:', data.concerns);
-                printSection('Intervention techniques:', data.intervention);
+
+                // Interventions: print only selected ones (each on its own wrapped line)
+                doc.setFont('helvetica', 'bold');
+                doc.text('Intervention techniques:', margin, y);
+                y += lineHeight;
+                doc.setFont('helvetica', 'normal');
+
+                if (data.interventionsSelected && data.interventionsSelected.length) {
+                    for (let opt of data.interventionsSelected) {
+                        const bullet = '- ' + opt;
+                        const wrapped = doc.splitTextToSize(bullet, usableWidth - 70);
+                        doc.text(wrapped, margin + 20, y);
+                        y += wrapped.length * lineHeight;
+                        y = addPageIfNeeded(doc, y, margin);
+                    }
+                } else {
+                    const noneWrapped = doc.splitTextToSize('(none selected)', usableWidth - 70);
+                    doc.text(noneWrapped, margin + 20, y);
+                    y += noneWrapped.length * lineHeight;
+                    y = addPageIfNeeded(doc, y, margin);
+                }
+
+                // Additional intervention notes (if any)
+                if (data.interventionNotes && data.interventionNotes.trim()) {
+                    y += 8;
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Additional intervention notes:', margin, y);
+                    y += lineHeight;
+                    doc.setFont('helvetica', 'normal');
+                    const wrappedNotes = doc.splitTextToSize(data.interventionNotes, usableWidth - 70);
+                    doc.text(wrappedNotes, margin + 20, y);
+                    y += wrappedNotes.length * lineHeight + 8;
+                    y = addPageIfNeeded(doc, y, margin);
+                }
+
                 printSection("Today's progress:", data.progress);
 
-                // Sign / Footer area
+                // Footer / Signature
                 if (y + 80 > doc.internal.pageSize.getHeight() - margin) {
                     doc.addPage();
                     y = margin;
@@ -479,12 +555,11 @@
                 doc.setFont('helvetica', 'normal');
                 doc.text('Therapist signature', margin, y + 45);
 
-                // Filename with date and child (safe filename)
+                // Filename
                 const safeChild = (data.childName ? data.childName.replace(/[^a-z0-9_\-]/ig, '_') : 'no_name');
                 const now = new Date();
                 const fname = `sessionnote_${safeChild}_${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.pdf`;
 
-                // Trigger download
                 doc.save(fname);
             });
         })();
