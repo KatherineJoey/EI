@@ -528,9 +528,11 @@
                     y = addPageIfNeeded(doc, y, margin);
                 }
 
+                // Add buffer space after the interventions section to prevent overlap
+                y += 16;
+
                 // Additional intervention notes (if any)
                 if (data.interventionNotes && data.interventionNotes.trim()) {
-                    y += 8;
                     doc.setFont('helvetica', 'bold');
                     doc.text('Additional intervention notes:', margin, y);
                     y += lineHeight;
@@ -541,7 +543,11 @@
                     y = addPageIfNeeded(doc, y, margin);
                 }
 
+                // Extra buffer before progress section to be extra safe
+                y += 8;
+
                 printSection("Today's progress:", data.progress);
+
 
                 // Footer / Signature
                 if (y + 80 > doc.internal.pageSize.getHeight() - margin) {
